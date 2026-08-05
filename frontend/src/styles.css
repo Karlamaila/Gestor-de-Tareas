@@ -1,0 +1,124 @@
+@import "tailwindcss";
+@import "tw-animate-css";
+
+@custom-variant dark (&:is(.dark *));
+
+@theme inline {
+  --font-sans: "Work Sans", ui-sans-serif, system-ui, sans-serif;
+  --font-display: "Fraunces", ui-serif, Georgia, serif;
+  --font-mono: "IBM Plex Mono", ui-monospace, monospace;
+  --radius-sm: calc(var(--radius) - 4px);
+  --radius-md: calc(var(--radius) - 2px);
+  --radius-lg: var(--radius);
+  --radius-xl: calc(var(--radius) + 2px);
+  --color-background: var(--background);
+  --color-foreground: var(--foreground);
+  --color-card: var(--card);
+  --color-card-foreground: var(--card-foreground);
+  --color-popover: var(--popover);
+  --color-popover-foreground: var(--popover-foreground);
+  --color-primary: var(--primary);
+  --color-primary-foreground: var(--primary-foreground);
+  --color-primary-light: var(--primary-light);
+  --color-primary-soft: var(--primary-soft);
+  --color-secondary: var(--secondary);
+  --color-secondary-foreground: var(--secondary-foreground);
+  --color-muted: var(--muted);
+  --color-muted-foreground: var(--muted-foreground);
+  --color-accent: var(--accent);
+  --color-accent-foreground: var(--accent-foreground);
+  --color-destructive: var(--destructive);
+  --color-destructive-foreground: var(--destructive-foreground);
+  --color-success: var(--success);
+  --color-success-foreground: var(--success-foreground);
+  --color-warning: var(--warning);
+  --color-warning-foreground: var(--warning-foreground);
+  --color-border: var(--border);
+  --color-input: var(--input);
+  --color-ring: var(--ring);
+}
+
+:root {
+  /* --- Editorial cálido: paleta tipo cuaderno/ledger --- */
+  --radius: 0.25rem;
+
+  /* Papel: lino cálido, no el crema genérico de IA */
+  --background: #f6f1e6;
+  --foreground: #2b2a26;
+
+  --card: #fbf8f1;
+  --card-foreground: #2b2a26;
+
+  --popover: #fbf8f1;
+  --popover-foreground: #2b2a26;
+
+  /* Tinta verde bosque — reemplaza el morado/terracota genérico */
+  --primary: #2f4b3c;
+  --primary-foreground: #f6f1e6;
+  --primary-light: #3e6350;
+  --primary-soft: #e4e9df;
+
+  --secondary: #ece5d3;
+  --secondary-foreground: #2b2a26;
+
+  --muted: #ece5d3;
+  --muted-foreground: #6b6255;
+
+  --accent: #e4e9df;
+  --accent-foreground: #2f4b3c;
+
+  /* Ladrillo apagado para eliminar/errores, no el naranja-terracota típico */
+  --destructive: #a6432d;
+  --destructive-foreground: #f6f1e6;
+
+  --success: #4b6b4e;
+  --success-foreground: #f6f1e6;
+
+  /* Ocre/latón para "pendiente" — el sello de tinta */
+  --warning: #b8863b;
+  --warning-foreground: #2b2a26;
+
+  --border: #ddd5c2;
+  --input: #ddd5c2;
+  --ring: #2f4b3c;
+
+  --shadow-soft: 0 1px 2px rgba(43, 42, 38, 0.06);
+  --shadow-elevated: 0 8px 24px -8px rgba(43, 42, 38, 0.18);
+}
+
+@layer base {
+  * {
+    border-color: var(--color-border);
+  }
+
+  html,
+  body {
+    background-color: var(--color-background);
+    color: var(--color-foreground);
+    font-family: var(--font-sans);
+    -webkit-font-smoothing: antialiased;
+  }
+
+  h1, h2, h3 {
+    font-family: var(--font-display);
+  }
+}
+
+/* Textura sutil de papel: líneas apenas visibles, nada de blur/gradiente genérico */
+.paper-texture {
+  background-image: repeating-linear-gradient(
+    transparent,
+    transparent 27px,
+    var(--border) 28px
+  );
+  background-size: 100% 28px;
+}
+
+/* El elemento "firma": sello de tinta para estados, con ligera rotación */
+.ink-stamp {
+  font-family: var(--font-mono);
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  border: 1.5px solid currentColor;
+  transform: rotate(-2deg);
+}
